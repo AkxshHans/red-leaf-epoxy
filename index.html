@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Red Leaf Epoxy | Epoxy Flooring in Brampton, Mississauga &amp; Toronto</title>
-<meta name="claude:search" content="Marketing website for Red Leaf Epoxy, an epoxy flooring company in Brampton, Ontario. Scroll through a full-bleed floor photo hero, a gallery of finished floors with a project video, services with starting prices, a process carousel, service areas and a free quote form. Cream and graphite styling with serif headings, red accents and animated reveals.">
+<meta name="claude:search" content="Marketing website for Red Leaf Epoxy, an epoxy flooring company in Brampton, Ontario. Try the interactive floor designer (flake, solid and metallic finishes shown in a garage, workshop or basement), then scroll through a full-bleed floor photo hero, a gallery of finished floors with a project video, services with starting prices, a process carousel, service areas and a free quote form. Cream and graphite styling with serif headings, red accents and animated reveals.">
 <meta name="description" content="Industrial-grade protection. Showroom-quality results. Red Leaf Epoxy installs durable epoxy flooring, concrete grinding and repair, decorative flake and metallic coatings in Mississauga, Brampton, Toronto and the GTA.">
 <meta name="theme-color" content="#1F2427">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
@@ -392,6 +392,85 @@ footer{background:var(--forest-deep);color:rgba(242,241,237,.9);--house:var(--cr
 .lb .x{top:20px;right:20px}.lb .pv{left:20px;top:50%;margin-top:-26px}.lb .nx{right:20px;top:50%;margin-top:-26px}
 .lb button:hover{background:rgba(242,241,237,.12)}
 @media (max-width:900px){.lb{padding:70px 14px 90px}.lb .pv{left:10px}.lb .nx{right:10px}}
+/* ---------- Floor designer ---------- */
+.fd-sec{background:var(--forest-deep,#151A1C);color:rgba(242,241,237,.82);padding-block:clamp(90px,10vw,170px);position:relative;overflow:hidden}
+.fd-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 80% 0%,rgba(209,43,31,.14),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(255,255,255,.05),transparent 70%);pointer-events:none}
+.fd-sec .wrap{position:relative}
+.fd-sec .h2,.fd-sec .h2-md,.fd-sec h3{color:var(--cream)}
+.fd-sec .script{color:#ff8a7e}
+.fd-sec .lede{color:rgba(242,241,237,.72)}
+.fd{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);gap:var(--gap);align-items:start}
+.fd-stage{position:sticky;top:calc(var(--header) + 24px)}
+.fd-stage{position:relative;background:#0c0f10;border:1px solid rgba(242,241,237,.1);overflow:hidden;aspect-ratio:1280/760;user-select:none;-webkit-user-select:none}
+.fd-stage canvas{display:block;width:100%;height:100%}
+.fd-rooms{position:absolute;left:16px;top:16px;display:flex;gap:6px;padding:5px;background:rgba(15,18,20,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;border:1px solid rgba(242,241,237,.14)}
+.fd-rooms button{font-size:13.5px;padding:8px 15px;border-radius:999px;color:rgba(242,241,237,.8);transition:background .3s,color .3s}
+.fd-rooms button:hover{color:#fff}
+.fd-rooms button.on{background:var(--cream);color:var(--ink)}
+.fd-before{position:absolute;right:16px;top:16px;font-size:13.5px;padding:10px 16px;border-radius:999px;background:rgba(15,18,20,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px dashed rgba(242,241,237,.5);color:var(--cream);touch-action:none;transition:background .3s}
+.fd-before:hover,.fd-before.held{background:rgba(242,241,237,.18)}
+.fd-tag{position:absolute;left:16px;bottom:16px;max-width:calc(100% - 32px);padding:14px 18px;background:rgba(15,18,20,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:14px;border:1px solid rgba(242,241,237,.14);display:flex;flex-direction:column;gap:2px}
+.fd-tag small{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,241,237,.6)}
+.fd-tag strong{font:300 clamp(22px,2vw,32px)/1.1 var(--serif);color:var(--cream)}
+.fd-tag span{font-size:13px;color:rgba(242,241,237,.7)}
+.fd-panel{background:rgba(242,241,237,.04);border:1px solid rgba(242,241,237,.1);padding:clamp(22px,2.2vw,34px);display:flex;flex-direction:column;gap:26px}
+.fd-block .lab{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:rgba(242,241,237,.6);margin-bottom:12px;font-weight:500}
+.fd-block .lab em{font-style:normal;color:var(--cream);text-transform:none;letter-spacing:0;font-size:13.5px}
+.fd-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.fd-tabs button{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;padding:11px 16px;border-radius:999px;border:1px solid rgba(242,241,237,.22);color:var(--cream);transition:all .3s var(--ease)}
+.fd-tabs button:hover{border-color:var(--cream)}
+.fd-tabs button.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.fd-tabs.small button{font-size:13.5px;padding:9px 12px}
+.fd-tabs i{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.25)}
+.fd-sw{display:flex;flex-wrap:wrap;gap:10px}
+.fd-sw button{width:42px;height:42px;border-radius:50%;padding:0;position:relative;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);transition:transform .3s var(--ease),border-color .3s}
+.fd-sw button:hover{transform:scale(1.08)}
+.fd-sw button.on{border-color:var(--cream);box-shadow:0 0 0 2px var(--forest-deep,#151A1C) inset,0 0 0 0 transparent}
+.fd-sw button.on::after{content:"";position:absolute;inset:-6px;border:1px solid rgba(242,241,237,.7);border-radius:50%}
+.fd-blends{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fd-blends button{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:12px;border:1px solid rgba(242,241,237,.18);font-size:14px;color:var(--cream);text-align:left;transition:all .3s var(--ease)}
+.fd-blends button:hover{border-color:rgba(242,241,237,.6)}
+.fd-blends button.on{background:rgba(242,241,237,.14);border-color:var(--cream)}
+.fd-dots{display:flex;flex:none}
+.fd-dots i{width:16px;height:16px;border-radius:50%;margin-left:-5px;border:1.5px solid #1c2123}
+.fd-dots i:first-child{margin-left:0}
+.fd-cap{font-size:13.5px;color:rgba(242,241,237,.7);margin-top:12px}
+.fd-cap b{color:var(--cream);font-weight:500}
+#fdGloss{width:100%;-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;background:rgba(242,241,237,.25);outline:none}
+#fdGloss::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--cream);border:0;cursor:pointer;box-shadow:0 0 0 6px rgba(242,241,237,.14)}
+#fdGloss::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--cream);border:0;cursor:pointer}
+.fd-scale{display:flex;justify-content:space-between;font-size:12px;color:rgba(242,241,237,.5);margin-top:10px}
+.fd-actions{display:flex;flex-wrap:wrap;gap:10px}
+.fd-actions .btn-solid{background:var(--leaf);color:#fff;flex:1 1 100%;justify-content:space-between}
+.fd-actions .btn-solid:hover{background:#b3241a}
+.fd-actions .btn-line{border-color:rgba(242,241,237,.5);color:var(--cream);padding-right:26px}
+.fd-actions .btn-line:hover{background:var(--cream);color:var(--ink)}
+.fd-note{font-size:12.5px;color:rgba(242,241,237,.5);line-height:1.5}
+.looks-head{max-width:640px;margin:clamp(80px,8vw,140px) auto clamp(36px,4vw,60px);text-align:center}
+.looks-head p{margin-top:20px;color:rgba(242,241,237,.7)}
+.looks{columns:4;column-gap:var(--gap)}
+.look{break-inside:avoid;margin:0 0 var(--gap);position:relative;display:block;width:100%;overflow:hidden;background:#0c0f10;text-align:left;cursor:pointer}
+.look img{display:block;width:100%;height:auto;transition:transform 1.2s var(--ease),filter .6s}
+.look:hover img{transform:scale(1.05)}
+.look::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,13,14,.82),rgba(10,13,14,0) 50%);pointer-events:none}
+.look-cap{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:16px 16px 18px;color:var(--cream);display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.look-cap strong{font:300 clamp(20px,1.5vw,25px)/1.1 var(--serif)}
+.look-cap small{display:block;font:400 12.5px/1.3 var(--sans);color:rgba(242,241,237,.7);margin-top:4px}
+.look-cap .dot-circle{width:36px;height:36px;flex:none}
+.look:hover .dot-circle{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.design-chip{display:none;grid-column:1/-1;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;border-radius:14px;background:#F6E7E2;color:#6b2a1c;font-size:14.5px}
+.design-chip.show{display:flex}
+.design-chip button{font-size:13px;text-decoration:underline}
+.cta-band .cta-tex{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (max-width:1180px){.looks{columns:3}}
+@media (max-width:1000px){.fd-stage{position:relative;top:auto}.fd{grid-template-columns:1fr}.fd-stage{aspect-ratio:4/3}}
+@media (max-width:700px){.looks{columns:2}.fd-stage{aspect-ratio:1/1}.fd-before span{display:none}.fd-before::before{content:"Hold: bare"}.fd-rooms button{padding:7px 11px;font-size:12.5px}.fd-tag{padding:10px 14px}.fd-blends{grid-template-columns:1fr}}
+.fd-stage canvas{object-fit:cover;object-position:50% 55%}
+@media (max-width:700px){.fd-before{top:auto;bottom:10px;right:10px;left:auto}.fd-tag{max-width:58%}.fd-rooms button{padding:7px 11px}}
+
+.nav{gap:22px}.nav a{white-space:nowrap}
+.nav a.nav-hl{color:inherit;border:1px solid currentColor;border-radius:999px;padding:6px 14px}
+.nav a.nav-hl::after{display:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}.ln>span{transform:none}
@@ -419,6 +498,7 @@ footer{background:var(--forest-deep);color:rgba(242,241,237,.9);--house:var(--cr
   <nav class="nav hdr-left" aria-label="Main">
     <a href="#services">Services</a>
     <a href="#work">Our Work</a>
+    <a href="#designer" class="nav-hl">Floor Designer</a>
     <a href="#process">Process</a>
     <a href="#about">About</a>
     <a href="#areas">Service Areas</a>
@@ -436,7 +516,7 @@ footer{background:var(--forest-deep);color:rgba(242,241,237,.9);--house:var(--cr
 
 <div class="mobile-nav" id="mobileNav">
   <button class="close" id="menuClose">Close</button>
-  <a href="#services">Services</a><a href="#work">Our Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#areas">Service Areas</a><a href="#quoteForm">Free Quote</a>
+  <a href="#services">Services</a><a href="#designer">Design Your Floor</a><a href="#work">Our Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#areas">Service Areas</a><a href="#quoteForm">Free Quote</a>
   <p style="margin-top:auto;font-size:15px;opacity:.8">647-617-2249 · redleafepoxy1@gmail.com</p>
 </div>
 
@@ -517,6 +597,55 @@ footer{background:var(--forest-deep);color:rgba(242,241,237,.9);--house:var(--cr
   <div class="svc-grid" id="svcGrid"></div>
 </section>
 
+<!-- ===== FLOOR DESIGNER ===== -->
+<section class="fd-sec" id="designer" aria-label="Floor design visualizer">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="script rv">Floor designer</span>
+      <h2 class="h2 rv d1">Design your <em>own floor</em></h2>
+      <p class="lede rv d2">Pick a finish, colours and gloss, then see it on the floor of a garage, workshop or basement. When you love it, send it to us as part of your quote.</p>
+    </div>
+    <div class="fd">
+      <div class="fd-stage rv">
+        <canvas id="fdCanvas" width="1280" height="760" role="img" aria-label="Preview of your chosen floor in a room"></canvas>
+        <div class="fd-rooms" id="fdRooms" role="group" aria-label="Room">
+          <button data-room="garage" class="on">Garage</button><button data-room="workshop">Workshop</button><button data-room="basement">Basement</button>
+        </div>
+        <button class="fd-before" id="fdBefore" type="button"><span>Hold to see bare concrete</span></button>
+        <div class="fd-tag"><small>Your design</small><strong id="fdName">Tuxedo flake</strong><span id="fdMeta"></span></div>
+      </div>
+      <div class="fd-panel rv d2">
+        <div class="fd-block"><span class="lab">1. Finish</span>
+          <div class="fd-tabs" id="fdTabs" role="group" aria-label="Finish type">
+            <button data-type="flake" class="on">Decorative flake</button><button data-type="solid">Solid colour</button><button data-type="metallic">Metallic</button>
+          </div>
+        </div>
+        <div id="fdOpts"></div>
+        <div class="fd-block"><span class="lab">Sheen <em id="fdGlossLabel">High gloss</em></span>
+          <input type="range" id="fdGloss" min="0" max="100" value="75" aria-label="Gloss level">
+          <div class="fd-scale"><span>Satin</span><span>High gloss</span></div>
+        </div>
+        <div class="fd-block"><span class="lab">Line marking</span>
+          <div class="fd-tabs small" id="fdLines" role="group" aria-label="Line marking colour">
+            <button data-line="none" class="on">None</button><button data-line="yellow"><i style="background:#f2c200"></i>Yellow</button><button data-line="white"><i style="background:#f1f1ee"></i>White</button><button data-line="red"><i style="background:#c0261b"></i>Red</button>
+          </div>
+        </div>
+        <div class="fd-actions">
+          <a class="btn btn-solid" href="#quoteForm" id="fdQuote">Request a quote for this design <span class="dot-circle"><svg><use href="#i-arrow"/></svg></span></a>
+          <button class="btn btn-line" type="button" id="fdSave">Save image</button>
+        </div>
+        <p class="fd-note">A visual guide only. Real floors vary with lighting, concrete and the blend you choose, and we'll confirm everything in your quote.</p>
+      </div>
+    </div>
+    <div class="looks-head">
+      <span class="script rv">Need inspiration?</span>
+      <h3 class="h2-md rv d1">Looks to <em>start from</em></h3>
+      <p class="rv d2">Eleven finishes our customers ask about. Tap one to load a similar look into the designer above.</p>
+    </div>
+    <div class="looks" id="looks"></div>
+  </div>
+</section>
+
 <!-- ===== PROCESS ===== -->
 <section class="wrap" id="process">
   <div class="sec-head">
@@ -537,7 +666,7 @@ footer{background:var(--forest-deep);color:rgba(242,241,237,.9);--house:var(--cr
         <a class="btn btn-line-light btn-sm" href="#quoteForm">Get a free quote <span class="dot-circle" style="width:26px;height:26px"><svg><use href="#i-arrow"/></svg></span></a>
       </div>
     </div>
-    <div class="slot has-img rv d2"><img src="img/flake-hallway.jpg" alt="Hallway finished with a dark decorative flake epoxy floor" loading="lazy"></div>
+    <div class="slot has-img rv d2"><img src="img/grey-corridor-a.jpg" alt="Seamless grey epoxy corridor that is simple to keep clean" loading="lazy"></div>
   </div>
 </section>
 
@@ -597,6 +726,8 @@ footer{background:var(--forest-deep);color:rgba(242,241,237,.9);--house:var(--cr
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_next" id="f-next" value="https://www.redleafepoxy.net/?sent=1#quote">
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+      <input type="hidden" name="design" id="f-design" value="">
+      <div class="design-chip" id="designChip"><span id="designChipText"></span><button type="button" id="designClear">Remove</button></div>
       <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
       <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
       <div class="field full"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
@@ -629,7 +760,7 @@ footer{background:var(--forest-deep);color:rgba(242,241,237,.9);--house:var(--cr
 
 <!-- ===== CTA BAND ===== -->
 <section class="cta-band" aria-label="Call to action">
-  <div class="slot dark has-img"><img src="img/hero-wide.jpg" alt="" loading="lazy" style="object-position:50% 80%"></div>
+  <canvas class="cta-tex" id="ctaTex" aria-hidden="true"></canvas>
   <div class="wrap cta-inner">
     <h2 class="rv"><span>Ready when</span><br><span>your <em>floor</em> is.</span></h2>
     <div class="rv d2" style="align-self:end">
@@ -650,7 +781,7 @@ footer{background:var(--forest-deep);color:rgba(242,241,237,.9);--house:var(--cr
       <p>Durable epoxy flooring for residential, commercial and industrial spaces. Based in Brampton, Ontario, serving the GTA.</p>
     </div>
     <div><h5>Services</h5><ul>
-      <li><a href="#services">Epoxy Floor Installation</a></li><li><a href="#services">Concrete Grinding &amp; Repair</a></li><li><a href="#services">Decorative Flake &amp; Metallic</a></li></ul></div>
+      <li><a href="#services">Epoxy Floor Installation</a></li><li><a href="#services">Concrete Grinding &amp; Repair</a></li><li><a href="#services">Decorative Flake &amp; Metallic</a></li><li><a href="#designer">Floor designer</a></li></ul></div>
     <div><h5>Service areas</h5><ul>
       <li><a href="#areas">Mississauga</a></li><li><a href="#areas">Brampton</a></li><li><a href="#areas">Toronto</a></li><li><a href="#areas">The GTA</a></li></ul></div>
     <div><h5>Contact</h5><ul>
@@ -680,7 +811,7 @@ const SERVICES = [
   {id:"epoxy", title:"Epoxy Floor Installation", season:"Solid epoxy from $3.50 / sq ft",
    text:"High-performance epoxy systems installed for durability, easy cleaning and a polished professional look.",
    items:["Durable","Easy to clean","Polished look","Residential","Commercial","Industrial"],
-   img:"img/hero-tall.jpg", alt:"Glossy grey epoxy floor in an industrial warehouse"},
+   img:"img/plant-floor.jpg", alt:"Wide, light grey epoxy production floor in an industrial building"},
   {id:"grinding", title:"Concrete Grinding &amp; Repair", season:"Surface preparation",
    text:"Proper surface preparation, crack repair and leveling to create a strong base for long-term adhesion.",
    items:["Concrete grinding","Crack repair","Leveling","Strong bond"],
@@ -693,28 +824,17 @@ const SERVICES = [
 
 /* gallery — one photo per project; 'video' items play in the grid */
 const WORK = [
-  {cat:"epoxy", img:"img/hero-tall.jpg", title:"Grey epoxy, industrial warehouse", text:"A long warehouse floor finished in glossy grey epoxy, with the ceiling lights reflecting down its length.", tags:["Epoxy Floor","Industrial"]},
-  {cat:"flake", img:"img/garage-flake-wide.jpg", title:"Garage flake floor with matching steps", text:"A grey and black decorative flake floor, finished up the wall as a cove base and over the steps.", tags:["Decorative Flake","Residential"]},
-  {cat:"epoxy", img:"img/warehouse-mezzanine.jpg", title:"Glossy grey epoxy, workshop floor", text:"A workshop under a mezzanine, finished in a smooth grey epoxy that mirrors the lights.", tags:["Epoxy Floor","Industrial"]},
-  {cat:"epoxy", video:"img/project-video-2.mp4", poster:"img/project-video-2-poster.jpg", title:"Walkthrough: grey epoxy warehouse", text:"A short walkthrough of a finished grey epoxy floor with white line markings.", tags:["Project Video","Industrial"]},
-  {cat:"line", img:"img/line-marking-pallets.jpg", title:"Yellow line marking, warehouse", text:"Crisp yellow safety lines marking out walkways and pallet zones across a large warehouse floor.", tags:["Line Marking","Industrial"]},
   {cat:"flake", img:"img/flake-porch.jpg", title:"Flake epoxy entry porch", text:"A grey flake epoxy surface carried along a brick-front porch, with a smooth coved edge at the wall.", tags:["Decorative Flake","Residential"]},
-  {cat:"concrete", img:"img/sealed-concrete-a.jpg", title:"High-gloss sealed concrete", text:"A large open floor with a deep sealed shine that picks up every light overhead.", tags:["Sealed Concrete","Commercial"]},
-  {cat:"line", img:"img/line-marking-aisle.jpg", title:"Line marking, main aisle", text:"Straight yellow aisle lines and railings picked out in yellow on a clean concrete floor.", tags:["Line Marking","Industrial"]},
-  {cat:"flake", img:"img/garage-flake-close.jpg", title:"Flake garage floor, close up", text:"Mixed grey, black and white flake finished to a seamless surface right up to the wall.", tags:["Decorative Flake","Residential"]},
-  {cat:"flake", img:"img/flake-hallway.jpg", title:"Decorative flake hallway", text:"A dark flake finish with plenty of texture and depth, running the full length of the hall.", tags:["Decorative Flake"]},
   {cat:"line", img:"img/line-marking-zone.jpg", title:"Marked-out seating zone", text:"A yellow boxed zone and walkway lines laid out around the production line.", tags:["Line Marking","Industrial"]},
-  {cat:"flake", video:"img/project-video.mp4", poster:"img/project-video-poster.jpg", title:"Dark gloss finish on film", text:"A short walkthrough of a finished floor with a deep, glossy dark surface.", tags:["Project Video"]},
-  {cat:"flake", img:"img/flake-macro-2.jpg", title:"Flake texture, macro", text:"A close look at the black, grey and white flake blend and how it catches the light.", tags:["Decorative Flake"]},
-  {cat:"epoxy", img:"img/zoned-floor.jpg", title:"Zoned floor with safety striping", text:"Grey epoxy zones with yellow striping marking out the work areas inside a large industrial building.", tags:["Epoxy Floor","Line Marking"]},
-  {cat:"flake", img:"img/flake-porch-blur.jpg", title:"Flake porch, low angle", text:"A low view across a freshly finished flake porch floor.", tags:["Decorative Flake","Residential"]},
-  {cat:"epoxy", img:"img/grey-corridor-a.jpg", title:"Commercial corridor, grey epoxy", text:"A seamless grey corridor floor that is simple to keep clean.", tags:["Epoxy Floor","Commercial"]},
+  {cat:"video", video:"img/project-video.mp4", poster:"img/project-video-poster.jpg", title:"Dark gloss finish on film", text:"A short walkthrough of a finished floor with a deep, glossy dark surface.", tags:["Project Video"]},
+  {cat:"flake", img:"img/garage-flake-close.jpg", title:"Flake garage floor, close up", text:"Mixed grey, black and white flake finished to a seamless surface right up to the wall.", tags:["Decorative Flake","Residential"]},
   {cat:"line", img:"img/line-marking-cone.jpg", title:"Boxed work area with floor lines", text:"Yellow floor lines marking out a work area, with a cone and caution tape while it's in use.", tags:["Line Marking","Industrial"]},
-  {cat:"concrete", img:"img/sealed-concrete-b.jpg", title:"Sealed concrete showroom", text:"Sealed concrete with a clean, reflective finish across the whole showroom.", tags:["Sealed Concrete","Commercial"]},
+  {cat:"video", video:"img/project-video-2.mp4", poster:"img/project-video-2-poster.jpg", title:"Walkthrough: grey epoxy warehouse", text:"A short walkthrough of a finished grey epoxy floor with white line markings.", tags:["Project Video","Industrial"]},
+  {cat:"flake", img:"img/flake-macro-2.jpg", title:"Flake texture, macro", text:"A close look at the black, grey and white flake blend and how it catches the light.", tags:["Decorative Flake"]},
   {cat:"flake", img:"img/flake-edge.jpg", title:"Flake epoxy, step edge", text:"Flake epoxy wrapped cleanly around the edge of a step.", tags:["Decorative Flake","Residential"]},
-  {cat:"epoxy", img:"img/plant-floor.jpg", title:"Production floor, high-traffic epoxy", text:"A wide, light grey production floor with room for machinery and foot traffic.", tags:["Epoxy Floor","Industrial"]},
-  {cat:"epoxy", img:"img/grey-corridor-b.jpg", title:"Grey epoxy with line marking", text:"A freshly coated grey epoxy floor with a crisp painted line along the edge.", tags:["Epoxy Floor","Commercial"]}
+  {cat:"flake", img:"img/flake-porch-blur.jpg", title:"Flake porch, low angle", text:"A low view across a freshly finished flake porch floor.", tags:["Decorative Flake","Residential"]}
 ];
+
 
 const PROCESS = [
   {name:"Step 1", meta:"Prep", color:"#D12B1F",
@@ -750,7 +870,7 @@ $('#svcGrid').innerHTML = SERVICES.map((s,i)=>`
     <div class="svc-body"><p>${s.text}</p><ul class="svc-list">${s.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>
   </article>`).join('');
 
-const CATS = [["all","All work"],["epoxy","Epoxy floors"],["flake","Flake &amp; metallic"],["concrete","Sealed concrete"],["line","Line marking"]];
+const CATS = [["all","All work"],["flake","Flake floors"],["line","Line marking"],["video","Project videos"]];
 $('#filters').innerHTML = CATS.map(([k,l],i)=>`<button data-cat="${k}" class="${i?'':'on'}">${l}</button>`).join('');
 $('#tnGrid').innerHTML = WORK.map((w,i)=>`
   <article class="tn-item ${w.feature?'feature':''} rv d${i%3}" data-cat="${w.cat}">
@@ -834,6 +954,311 @@ document.addEventListener('click', e=>{
   const s=e.target.closest('[data-service]'); if(s) $('#f-svc').value = s.dataset.service.startsWith('Decorative') ? 'Decorative Flake' : s.dataset.service;
   const a=e.target.closest('[data-area]'); if(a && !$('#f-addr').value) $('#f-addr').placeholder='Street address, '+a.dataset.area;
 });
+
+
+/* =================== FLOOR DESIGNER =================== */
+(()=>{
+const TEX=1024, W=1280, H=760, CX=640, YH=300, X0=380, X1=900, YT=165, YB=400;
+const cv=$('#fdCanvas'), ctx=cv.getContext('2d');
+
+/* ---- design data ---- */
+const BASES=[["Pewter","#8d9194"],["Light grey","#b9bcbd"],["Charcoal","#3b4044"],["Sand","#a99a82"],["Navy","#2b3a55"],["White","#e6e6e2"]];
+const BLENDS={
+  tuxedo:{n:"Tuxedo",base:"#9a9ea1",c:[["#15171a",.34],["#f1f1ee",.33],["#8a8d90",.33]]},
+  granite:{n:"Granite",base:"#7d8184",c:[["#2a2d30",.3],["#d9dadb",.3],["#7f8386",.4]]},
+  pewter:{n:"Pewter",base:"#8a8e91",c:[["#6b6f72",.4],["#a3a7aa",.35],["#3b3e41",.25]]},
+  ember:{n:"Ember",base:"#a3a7aa",c:[["#c4482a",.34],["#16181a",.26],["#f2f1ec",.26],["#7d8184",.14]]},
+  sandstone:{n:"Sandstone",base:"#7b7468",c:[["#b8975f",.3],["#3a3128",.25],["#e8e2d2",.25],["#8a8f93",.2]]},
+  slate:{n:"Slate",base:"#6d7478",c:[["#1c1f22",.35],["#5b6166",.35],["#aeb2b5",.3]]},
+  arctic:{n:"Arctic",base:"#cfd2d3",c:[["#111315",.22],["#f6f6f3",.38],["#9aa0a4",.4]]},
+  midnight:{n:"Midnight",base:"#2d3136",c:[["#0e1013",.4],["#2d3136",.3],["#5a6066",.3]]},
+  coastal:{n:"Coastal",base:"#8fa7b5",c:[["#274b6d",.3],["#e9eef0",.3],["#8fa7b5",.25],["#1a1f24",.15]]},
+  rust:{n:"Rust",base:"#6f6f6f",c:[["#8a4a2f",.3],["#2b2523",.3],["#d9c9b0",.2],["#6f6f6f",.2]]}
+};
+const SOLIDS=[["Graphite","#3b4145"],["Slate grey","#5c6468"],["Light grey","#a9adaf"],["Silver","#c7c9c8"],["Charcoal","#25292c"],["Navy","#25364f"],["Forest","#27483a"],["Safety red","#b3261e"],["Ivory","#e3ddcd"],["Sealed concrete","#9a9993","concrete"]];
+const METALS={
+  obsidian:{n:"Obsidian",c:["#0d0d0f","#3a2f27","#8a6a4a","#d9c7a8"]},
+  copper:{n:"Copper",c:["#2a1710","#7a3b1c","#c0793f","#f0c79a"]},
+  steel:{n:"Steel",c:["#14181b","#4a5359","#9aa4aa","#e6ecef"]},
+  ocean:{n:"Ocean",c:["#06161f","#0c4a5c","#1c8da0","#bfe6ea"]},
+  ember:{n:"Ember",c:["#120808","#5c1410","#c23a1c","#f2a35a"]},
+  gold:{n:"Gold",c:["#1a140c","#5b4524","#a98543","#ecd9a2"]}
+};
+const LINES={yellow:"#f2c200",white:"#efefec",red:"#c0261b"};
+const SIZES=["Fine","Medium","Chunky"], FLAKE_D=[3.6,5.8,9.5];
+const ROOMS={
+  garage:{wall:"#dcd7cb",side:"#cfcabd",ceil:"#e9e7e1",light:"#fffbe8"},
+  workshop:{wall:"#8a857c",side:"#7a7d80",ceil:"#2a2d30",light:"#f4f7ff"},
+  basement:{wall:"#d8d0c2",side:"#cdc5b7",ceil:"#e6e2da",light:"#fff3d6"}
+};
+
+const S={room:"garage",type:"flake",base:"#9a9ea1",blend:"tuxedo",size:1,solid:0,metal:"obsidian",gloss:.75,line:"none",before:false,from:""};
+
+/* ---- helpers ---- */
+const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const rgb=(a,f=1,al=1)=>`rgba(${Math.max(0,Math.min(255,a[0]*f))|0},${Math.max(0,Math.min(255,a[1]*f))|0},${Math.max(0,Math.min(255,a[2]*f))|0},${al})`;
+const shade=(h,f,al=1)=>rgb(hex(h),f,al);
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
+let seed=7; const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+
+/* periodic value noise (tileable) */
+function hash(i,j,p,s){i=((i%p)+p)%p;j=((j%p)+p)%p;let n=(Math.imul(i,374761393)+Math.imul(j,668265263)+Math.imul(s,1442695041))|0;n=Math.imul(n^(n>>>13),1274126177);n^=n>>>16;return (n>>>0)/4294967295;}
+function vn(x,y,p,s){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+  const a=hash(xi,yi,p,s),b=hash(xi+1,yi,p,s),c=hash(xi,yi+1,p,s),d=hash(xi+1,yi+1,p,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
+function fbm(x,y,p,s,o){let t=0,a=.5,f=1;for(let k=0;k<o;k++){t+=a*vn(x*f,y*f,p*f,s+k);f*=2;a*=.5;}return t;}
+
+/* ---- textures ---- */
+function texFlake(base,blend,d){
+  const c=mk(TEX,TEX),g=c.getContext('2d'); g.fillStyle=base; g.fillRect(0,0,TEX,TEX);
+  const cols=blend.c.map(([h,w])=>[hex(h),w]), tot=cols.reduce((a,b)=>a+b[1],0);
+  seed=11; const n=Math.round(TEX*TEX*1.7/(d*d*.55));
+  for(let i=0;i<n;i++){
+    let r=rnd()*tot,col=cols[0][0]; for(const [cc,w] of cols){ if((r-=w)<=0){col=cc;break;} }
+    const x=rnd()*TEX,y=rnd()*TEX,rad=d*(.35+rnd()*.65),k=5+(rnd()*3|0),a0=rnd()*6.283,f=.9+rnd()*.2;
+    g.fillStyle=rgb(col,f); g.beginPath();
+    for(let j=0;j<k;j++){const a=a0+j/k*6.283,rr=rad*(.6+rnd()*.5);g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}
+    g.closePath(); g.fill();
+    /* wrap flakes near the tile edges so the tile repeats cleanly */
+    if(y<d||y>TEX-d){const o=y<d?TEX:-TEX;g.save();g.translate(0,o);g.beginPath();for(let j=0;j<k;j++){const a=a0+j/k*6.283,rr=rad*.9;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}g.closePath();g.fill();g.restore();}
+  }
+  return c;
+}
+function texSolid(color,concrete){
+  const c=mk(TEX,TEX),g=c.getContext('2d'),R=256,im=g.createImageData(R,R),b=hex(color),m=concrete?.14:.05;
+  for(let y=0;y<R;y++)for(let x=0;x<R;x++){const f=fbm(x/R*4,y/R*4,4,3,4)-.5,k=1+f*m*2.2,i=(y*R+x)*4;im.data[i]=b[0]*k;im.data[i+1]=b[1]*k;im.data[i+2]=b[2]*k;im.data[i+3]=255;}
+  const t=mk(R,R);t.getContext('2d').putImageData(im,0,0);g.imageSmoothingQuality='high';g.drawImage(t,0,0,TEX,TEX);
+  seed=5;const gr=concrete?26000:9000;
+  for(let i=0;i<gr;i++){const l=rnd()<.5;g.fillStyle=l?'rgba(255,255,255,'+(.04+rnd()*.07)+')':'rgba(0,0,0,'+(.04+rnd()*.09)+')';const s=1+rnd()*(concrete?2.4:1.2);g.fillRect(rnd()*TEX,rnd()*TEX,s,s);}
+  if(concrete){g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=2;g.beginPath();g.moveTo(0,1);g.lineTo(TEX,1);g.moveTo(TEX/2,0);g.lineTo(TEX/2,TEX);g.stroke();g.strokeStyle='rgba(255,255,255,.08)';g.beginPath();g.moveTo(0,4);g.lineTo(TEX,4);g.moveTo(TEX/2+3,0);g.lineTo(TEX/2+3,TEX);g.stroke();}
+  return c;
+}
+function texMetal(cols){
+  const c=mk(TEX,TEX),g=c.getContext('2d'),R=256,im=g.createImageData(R,R),P=4,cc=cols.map(hex);
+  const sm=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);};
+  for(let y=0;y<R;y++)for(let x=0;x<R;x++){
+    const u=x/R*P,v=y/R*P,wx=fbm(u+5.2,v+1.3,P,1,3),wy=fbm(u+9.7,v+8.1,P,2,3);
+    const f=fbm(u+2.6*(wx-.5),v+2.6*(wy-.5),P,3,4);
+    let t=Math.max(0,Math.min(1,(f-.28)/.44)); t=Math.pow(t,1.35);
+    const seg=t*3,k=Math.min(2,seg|0),q=seg-k,A=cc[k],B=cc[k+1];
+    const vein=1-Math.abs(2*fbm(u*1.6+3.3,v*1.6+7.7,P*2,7,3)-1),ln=Math.pow(sm(.9,.995,vein),1.4);
+    const i=(y*R+x)*4;
+    for(let ch=0;ch<3;ch++){let val=A[ch]+(B[ch]-A[ch])*q; val=val*(1-ln*.55)+cc[3][ch]*ln*.55; im.data[i+ch]=val;}
+    im.data[i+3]=255;
+  }
+  const t=mk(R,R);t.getContext('2d').putImageData(im,0,0);g.imageSmoothingQuality='high';g.drawImage(t,0,0,TEX,TEX);
+  seed=9;for(let i=0;i<5000;i++){g.fillStyle='rgba(255,255,255,'+(rnd()*.07)+')';g.fillRect(rnd()*TEX,rnd()*TEX,1.4,1.4);}
+  return c;
+}
+function addLines(c,color){
+  const g=c.getContext('2d');g.fillStyle=color;
+  [.17,.83].forEach(p=>{g.fillRect(TEX*p-7,0,14,TEX);});
+  g.fillStyle='rgba(0,0,0,.18)';[.17,.83].forEach(p=>{g.fillRect(TEX*p+7,0,2,TEX);});
+}
+function buildTexture(){
+  let c;
+  if(S.before){ c=texSolid("#8e8d88",true); return c; }
+  if(S.type==='flake') c=texFlake(S.base,BLENDS[S.blend],FLAKE_D[S.size]);
+  else if(S.type==='solid'){const s=SOLIDS[S.solid]; c=texSolid(s[1],s[2]==='concrete');}
+  else c=texMetal(METALS[S.metal].c);
+  if(S.line!=='none') addLines(c,LINES[S.line]);
+  return c;
+}
+function mips(tex){const l=[tex];let s=TEX/2;while(s>=32){const c=mk(s,s),g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(l[l.length-1],0,0,s,s);l.push(c);s/=2;}return l;}
+function avgColor(tex){const c=mk(1,1),g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(tex,0,0,1,1);const d=g.getImageData(0,0,1,1).data;return [d[0],d[1],d[2]];}
+
+/* ---- room (walls + ceiling) ---- */
+const wp=(side,d,h)=>[CX+side*2.6*d, YH+d-2.35*d*h];  // point on a side wall: depth d, height 0..1
+const cpt=(X,d)=>[CX+X*d/100, YH-1.35*d];              // point on the ceiling
+let wallCache={};
+function roomCanvas(name){
+  if(wallCache[name]) return wallCache[name];
+  const R=ROOMS[name], c=mk(W,H), g=c.getContext('2d');
+  const xl=0, yTop=YH-135*(CX/260), yBot=YH+100*(CX/260);
+  /* ceiling */
+  g.fillStyle=R.ceil; g.beginPath(); g.moveTo(X0,YT);g.lineTo(X1,YT);g.lineTo(W,yTop);g.lineTo(0,yTop);g.closePath();g.fill();
+  let gr=g.createLinearGradient(0,0,0,YT); gr.addColorStop(0,'rgba(0,0,0,.35)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(0,0,W,YT);
+  /* side walls */
+  const side=(sd)=>{
+    g.beginPath(); const xe=sd<0?0:W;
+    g.moveTo(sd<0?X0:X1,YT);g.lineTo(xe,yTop);g.lineTo(xe,yBot);g.lineTo(sd<0?X0:X1,YB);g.closePath();
+    const gg=g.createLinearGradient(xe,0,sd<0?X0:X1,0); gg.addColorStop(0,shade(R.side,.62)); gg.addColorStop(.5,shade(R.side,.9)); gg.addColorStop(1,shade(R.side,1.02));
+    g.fillStyle=gg; g.fill();
+  };
+  side(-1); side(1);
+  /* back wall */
+  g.fillStyle=R.wall; g.fillRect(X0,YT,X1-X0,YB-YT);
+  gr=g.createLinearGradient(0,YT,0,YB); gr.addColorStop(0,'rgba(0,0,0,.18)'); gr.addColorStop(.3,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(0,0,0,.08)'); g.fillStyle=gr; g.fillRect(X0,YT,X1-X0,YB-YT);
+  const quad=(side,d1,d2,h1,h2,fill,stroke)=>{const p=[wp(side,d1,h1),wp(side,d2,h1),wp(side,d2,h2),wp(side,d1,h2)];g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();if(fill){g.fillStyle=fill;g.fill();}if(stroke){g.strokeStyle=stroke;g.lineWidth=3;g.stroke();}};
+  if(name==='garage'){
+    /* sectional door */
+    g.fillStyle='#b9b4a8';g.fillRect(X0+62,YT+50,X1-X0-124,YB-YT-50);
+    g.fillStyle='#efede8';g.fillRect(X0+68,YT+56,X1-X0-136,YB-YT-56);
+    g.strokeStyle='#c9c5ba';g.lineWidth=2;for(let y=YT+56+45;y<YB;y+=45){g.beginPath();g.moveTo(X0+68,y);g.lineTo(X1-68,y);g.stroke();}
+    for(let i=0;i<6;i++){const x=X0+88+i*(X1-X0-176)/6,w=(X1-X0-176)/6-14;const wg=g.createLinearGradient(0,YT+66,0,YT+94);wg.addColorStop(0,'#a9bccb');wg.addColorStop(1,'#d8e4ec');g.fillStyle=wg;g.fillRect(x,YT+66,w,30);}
+    /* shelf + toolbox on the back wall */
+    g.fillStyle='#4a4d50';g.fillRect(X0+12,YT+105,44,130);g.fillStyle='#c2362b';g.fillRect(X0+16,YT+200,36,30);
+    g.fillStyle='#e7e5df';g.fillRect(X1-52,YT+120,24,16);
+    quad(1,150,200,.42,.78,'#c7dbe8','#f4f2ec'); quad(-1,160,190,.4,.62,'#6e7b88','#e9e7e1');
+  } else if(name==='workshop'){
+    g.strokeStyle='rgba(0,0,0,.2)';g.lineWidth=1;
+    for(let y=YT;y<YB;y+=22){g.beginPath();g.moveTo(X0,y);g.lineTo(X1,y);g.stroke();for(let x=X0+((y/22|0)%2?0:36);x<X1;x+=72){g.beginPath();g.moveTo(x,y);g.lineTo(x,y+22);g.stroke();}}
+    /* roller door */
+    g.fillStyle='#b6bbbf';g.fillRect(X0+340,YT+50,X1-X0-370,YB-YT-50);g.strokeStyle='#9aa0a5';g.lineWidth=2;for(let y=YT+60;y<YB;y+=14){g.beginPath();g.moveTo(X0+340,y);g.lineTo(X1-30,y);g.stroke();}
+    /* racking */
+    const bx=X0+18;[0,130,260].forEach((o,k)=>{g.fillStyle='#1f4aa0';g.fillRect(bx+o,YT+40,9,YB-YT-40);g.fillRect(bx+o+110,YT+40,9,YB-YT-40);
+      [YT+110,YT+200,YT+290].forEach((y,j)=>{g.fillStyle='#e0701f';g.fillRect(bx+o,y,119,7);
+        if(YB-y>40){const cols=['#b99a6b','#a98a5d','#c8ab7c'];g.fillStyle=cols[(k+j)%3];g.fillRect(bx+o+10,y-40+(j===2?0:0),46,40);g.fillStyle=cols[(k+j+1)%3];g.fillRect(bx+o+62,y-30,42,30);}});});
+    quad(1,140,205,.35,.7,'#bcc2c6','#5d6266');
+  } else {
+    g.fillStyle='#f4f0e8';g.fillRect(X0,YB-16,X1-X0,16);
+    const wg=g.createLinearGradient(0,YT+40,0,YB-100);wg.addColorStop(0,'#bcd7ea');wg.addColorStop(1,'#eaf1f3');
+    g.fillStyle='#f4f0e8';g.fillRect(X0+138,YT+30,X1-X0-276,YB-YT-120);g.fillStyle=wg;g.fillRect(X0+146,YT+38,X1-X0-292,YB-YT-136);
+    g.fillStyle='#8fa27a';g.beginPath();g.moveTo(X0+146,YB-104);g.quadraticCurveTo(X0+250,YB-160,X0+330,YB-116);g.quadraticCurveTo(X0+380,YB-150,X1-146,YB-118);g.lineTo(X1-146,YB-98);g.lineTo(X0+146,YB-98);g.fill();
+    g.fillStyle='#f4f0e8';g.fillRect(CX-3,YT+38,6,YB-YT-136);
+    g.fillStyle='#b58f5c';g.fillRect(X0+40,YT+60,52,70);g.fillStyle='#eadfcb';g.fillRect(X0+46,YT+66,40,58);
+    g.fillStyle='#b58f5c';g.fillRect(X1-92,YT+80,52,52);g.fillStyle='#d9cfba';g.fillRect(X1-86,YT+86,40,40);
+    quad(-1,150,190,.42,.78,'#d9cfba','#b58f5c');
+  }
+  /* ceiling lights */
+  const lt=hex(R.light);
+  const strips=name==='basement'?[]:[-170,0,170];
+  strips.forEach(X=>{[[104,116],[132,148],[168,188],[212,222]].forEach(([a,b])=>{
+    const p=[cpt(X-9,a),cpt(X+9,a),cpt(X+9,b),cpt(X-9,b)];
+    g.save();g.shadowColor=rgb(lt,1,.9);g.shadowBlur=22;g.fillStyle=rgb(lt,1);g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill();g.restore();});});
+  if(name==='basement'){[-150,0,150].forEach(X=>[112,150,196].forEach(d=>{const p=cpt(X,d);g.save();g.shadowColor=rgb(lt,1,1);g.shadowBlur=26;g.fillStyle=rgb(lt,1);g.beginPath();g.ellipse(p[0],p[1],10*d/100,3.4*d/100,0,0,6.283);g.fill();g.restore();}));}
+  if(name==='workshop'){g.strokeStyle='rgba(255,255,255,.07)';g.lineWidth=2;[-240,-120,0,120,240].forEach(X=>{const a=cpt(X,100),b=cpt(X,222);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();});
+    [118,160,205].forEach(d=>{const a=cpt(-300,d),b=cpt(300,d);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();});}
+  /* corners darken */
+  const v=g.createRadialGradient(CX,YH,200,CX,YH,820);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.42)');g.fillStyle=v;g.fillRect(0,0,W,H);
+  return wallCache[name]=c;
+}
+
+/* ---- render ---- */
+let tex=null,mipL=null,avg=[130,134,137],texKey='';
+function keyOf(){return [S.before?'B':S.type,S.base,S.blend,S.size,S.solid,S.metal,S.line].join('|');}
+function render(){
+  const k=keyOf(); if(k!==texKey){tex=buildTexture();mipL=mips(tex);avg=avgColor(tex);texKey=k;}
+  const glossK=S.before?.05:S.gloss;
+  ctx.clearRect(0,0,W,H);ctx.fillStyle='#101314';ctx.fillRect(0,0,W,H);
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  /* floor rows, mapped in perspective */
+  for(let y=YB;y<H;y++){
+    const d=y-YH,half=2.6*d,v=196900/d,dv=196900/(d*d);
+    const L=Math.max(0,Math.min(mipL.length-1,Math.floor(Math.log2(Math.max(1,dv*1.1)))));
+    const sz=TEX>>L,sy=Math.floor(((v/(1<<L))%sz+sz)%sz);
+    let sx=0,sw=sz,dx=CX-half,dw=half*2;
+    if(dx<0){const cut=-dx/dw;sx=cut*sz;sw=sz*(1-2*cut);dx=0;dw=W;}
+    ctx.drawImage(mipL[L],sx,sy,sw,1,dx,y,dw,1.02);
+  }
+  /* depth fog so the far floor settles into the room */
+  let g=ctx.createLinearGradient(0,YB,0,H);g.addColorStop(0,'rgba(10,12,13,.22)');g.addColorStop(.3,'rgba(10,12,13,0)');ctx.fillStyle=g;ctx.fillRect(0,YB,W,H-YB);
+  /* walls over the floor edges */
+  ctx.drawImage(roomCanvas(S.room),0,0);
+  /* cove base along the walls, in the floor colour */
+  const cove=(a,b,hh)=>{ctx.fillStyle=rgb(avg,.82);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(b[0],b[1]-hh*(b[1]-YH)/100);ctx.lineTo(a[0],a[1]-hh);ctx.closePath();ctx.fill();ctx.strokeStyle=rgb(avg,1.25,.5);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(a[0],a[1]-hh);ctx.lineTo(b[0],b[1]-hh*(b[1]-YH)/100);ctx.stroke();};
+  cove([X0,YB],[0,YB+146],11);cove([X1,YB],[W,YB+146],11);
+  ctx.fillStyle=rgb(avg,.82);ctx.fillRect(X0,YB-11,X1-X0,11);ctx.fillStyle=rgb(avg,1.25,.45);ctx.fillRect(X0,YB-11,X1-X0,1.4);
+  /* gloss: mirrored wall, light streaks, hotspot */
+  if(glossK>.12){
+    ctx.save();ctx.beginPath();ctx.moveTo(X0,YB);ctx.lineTo(X1,YB);ctx.lineTo(W,YB+146);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.lineTo(0,YB+146);ctx.closePath();ctx.clip();
+    const rf=mk(W,300),rg=rf.getContext('2d');rg.save();rg.translate(0,YB);rg.scale(1,-1);rg.drawImage(roomCanvas(S.room),0,0);rg.restore();
+    rg.globalCompositeOperation='destination-in';const fg=rg.createLinearGradient(0,0,0,300);fg.addColorStop(0,'rgba(0,0,0,1)');fg.addColorStop(.6,'rgba(0,0,0,.25)');fg.addColorStop(1,'rgba(0,0,0,0)');rg.fillStyle=fg;rg.fillRect(0,0,W,300);
+    ctx.globalAlpha=glossK*.55;try{ctx.filter='blur('+(2+(1-glossK)*8)+'px)';}catch(e){}ctx.drawImage(rf,0,YB);ctx.filter='none';ctx.globalAlpha=1;
+    /* fixture reflections */
+    if(S.room!=='basement'){ctx.globalCompositeOperation='screen';[-170,0,170].forEach(X=>{[[104,121],[126,150]].forEach(([a,b])=>{const ya=YH+3.35*a,yb2=YH+3.35*b;if(ya>H)return;const xa=CX+X*a/100,xb=CX+X*b/100,wa=9*a/100*1.6,wb=9*b/100*1.6;
+      const lg=ctx.createLinearGradient(0,ya,0,Math.min(H,yb2));lg.addColorStop(0,'rgba(255,255,255,'+(glossK*.5)+')');lg.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=lg;try{ctx.filter='blur(5px)';}catch(e){}ctx.beginPath();ctx.moveTo(xa-wa,ya);ctx.lineTo(xa+wa,ya);ctx.lineTo(xb+wb,Math.min(H+20,yb2+80));ctx.lineTo(xb-wb,Math.min(H+20,yb2+80));ctx.closePath();ctx.fill();ctx.filter='none';});});ctx.globalCompositeOperation='source-over';}
+    /* soft hotspot + sheen */
+    const hs=ctx.createRadialGradient(CX+40,YB+190,10,CX+40,YB+190,380);hs.addColorStop(0,'rgba(255,255,255,'+(glossK*.22)+')');hs.addColorStop(1,'rgba(255,255,255,0)');ctx.save();ctx.translate(0,0);ctx.fillStyle=hs;ctx.fillRect(0,YB,W,H-YB);ctx.restore();
+    const sh=ctx.createLinearGradient(0,YB,0,H);sh.addColorStop(0,'rgba(255,255,255,'+(glossK*.16)+')');sh.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=sh;ctx.fillRect(0,YB,W,H-YB);
+    ctx.restore();
+  }
+  /* before label */
+  if(S.before){ctx.fillStyle='rgba(15,18,20,.0)';}
+}
+let raf=0;const draw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(render);};
+
+/* ---- UI ---- */
+function glossLabel(){return S.gloss<.3?'Satin':S.gloss<.6?'Semi-gloss':S.gloss<.85?'Gloss':'High gloss';}
+function nameOf(){
+  if(S.type==='flake')return BLENDS[S.blend].n+' flake';
+  if(S.type==='solid')return SOLIDS[S.solid][0]+(SOLIDS[S.solid][2]?'':' solid');
+  return METALS[S.metal].n+' metallic';
+}
+function metaOf(){
+  const p=S.type==='flake'?'from $6 / sq ft':S.type==='solid'?'from $3.50 / sq ft':'$10-12 / sq ft';
+  return glossLabel()+(S.line!=='none'?' · '+S.line+' lines':'')+' · '+p;
+}
+function drawOpts(){
+  const o=$('#fdOpts');
+  if(S.type==='flake'){
+    o.innerHTML=`<div class="fd-block"><span class="lab">2. Flake blend</span><div class="fd-blends">${Object.entries(BLENDS).map(([k,b])=>`<button data-blend="${k}" class="${k===S.blend?'on':''}"><span class="fd-dots">${b.c.slice(0,3).map(x=>`<i style="background:${x[0]}"></i>`).join('')}</span>${b.n}</button>`).join('')}</div></div>
+    <div class="fd-block" style="margin-top:26px"><span class="lab">Base colour</span><div class="fd-sw" id="fdBase">${BASES.map(([n,c])=>`<button data-base="${c}" title="${n}" aria-label="${n} base" class="${c===S.base?'on':''}" style="background:${c}"></button>`).join('')}</div></div>
+    <div class="fd-block" style="margin-top:26px"><span class="lab">Flake size</span><div class="fd-tabs small" id="fdSize">${SIZES.map((n,i)=>`<button data-size="${i}" class="${i===S.size?'on':''}">${n}</button>`).join('')}</div></div>`;
+  } else if(S.type==='solid'){
+    o.innerHTML=`<div class="fd-block"><span class="lab">2. Colour <em>${SOLIDS[S.solid][0]}</em></span><div class="fd-sw" id="fdSolid">${SOLIDS.map(([n,c],i)=>`<button data-solid="${i}" title="${n}" aria-label="${n}" class="${i===S.solid?'on':''}" style="background:${c}"></button>`).join('')}</div></div>`;
+  } else {
+    o.innerHTML=`<div class="fd-block"><span class="lab">2. Metallic palette</span><div class="fd-blends">${Object.entries(METALS).map(([k,m])=>`<button data-metal="${k}" class="${k===S.metal?'on':''}"><span class="fd-dots">${m.c.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${m.n}</button>`).join('')}</div></div>`;
+  }
+}
+function sync(){
+  $('#fdName').textContent=nameOf(); $('#fdMeta').textContent=metaOf(); $('#fdGlossLabel').textContent=glossLabel();
+  $$('#fdTabs button').forEach(b=>b.classList.toggle('on',b.dataset.type===S.type));
+  $$('#fdRooms button').forEach(b=>b.classList.toggle('on',b.dataset.room===S.room));
+  $$('#fdLines button').forEach(b=>b.classList.toggle('on',b.dataset.line===S.line));
+  $('#fdGloss').value=Math.round(S.gloss*100);
+  drawOpts(); draw();
+}
+$('#fdTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.type=b.dataset.type;sync();};
+$('#fdRooms').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.room=b.dataset.room;sync();};
+$('#fdLines').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.line=b.dataset.line;sync();};
+$('#fdOpts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.blend){S.blend=d.blend;S.base=BLENDS[d.blend].base;} if(d.base)S.base=d.base; if(d.size!==undefined)S.size=+d.size; if(d.solid!==undefined)S.solid=+d.solid; if(d.metal)S.metal=d.metal; sync();};
+$('#fdGloss').oninput=e=>{S.gloss=e.target.value/100;$('#fdName').textContent=nameOf();$('#fdMeta').textContent=metaOf();$('#fdGlossLabel').textContent=glossLabel();draw();};
+const bf=$('#fdBefore'),hold=v=>()=>{S.before=v;bf.classList.toggle('held',v);draw();};
+['pointerdown'].forEach(ev=>bf.addEventListener(ev,hold(true)));['pointerup','pointerleave','pointercancel'].forEach(ev=>bf.addEventListener(ev,hold(false)));
+bf.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();hold(true)();}});bf.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')hold(false)();});
+
+/* quote + save */
+$('#fdQuote').addEventListener('click',()=>{
+  const txt=nameOf()+' · '+metaOf();
+  $('#f-design').value=txt; $('#designChipText').textContent='Design selected: '+txt; $('#designChip').classList.add('show');
+  $('#f-svc').value = S.type==='flake'?'Decorative Flake':S.type==='metallic'?'Metallic Coating':'Epoxy Floor Installation';
+});
+$('#designClear').onclick=()=>{$('#f-design').value='';$('#designChip').classList.remove('show');};
+$('#fdSave').onclick=()=>{ if(S.before){S.before=false;render();} cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-red-leaf-floor-design.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);},'image/png'); };
+
+/* inspiration looks: each photo loads a matching look */
+const LOOKS=[
+  {img:"look-parking-lines",t:"Parking & line marking",s:"Graphite floor, safety yellow lines",p:{type:"solid",solid:0,line:"yellow",gloss:.3,room:"workshop"}},
+  {img:"look-granite-flake",t:"Granite flake",s:"Fine grey, black and white flake",p:{type:"flake",blend:"granite",size:0,gloss:.85,room:"garage"}},
+  {img:"look-pewter-flake",t:"Pewter garage",s:"Soft grey flake, wall to wall",p:{type:"flake",blend:"pewter",size:1,gloss:.65,room:"garage"}},
+  {img:"look-ember-flake",t:"Ember chips",s:"Grey base with orange and black",p:{type:"flake",blend:"ember",size:2,gloss:.9,room:"garage"}},
+  {img:"look-obsidian-metallic",t:"Obsidian metallic",s:"Dark swirls with bronze veining",p:{type:"metallic",metal:"obsidian",gloss:.95,room:"basement"}},
+  {img:"look-sealed-concrete",t:"Sealed concrete",s:"A clean, natural concrete finish",p:{type:"solid",solid:9,gloss:.5,room:"workshop"}},
+  {img:"look-sandstone-flake",t:"Sandstone flake",s:"Warm tan, gold and black chips",p:{type:"flake",blend:"sandstone",size:1,gloss:.6,room:"basement"}},
+  {img:"look-metallic-palette",t:"Metallic palette",s:"Copper, steel and bronze tones",p:{type:"metallic",metal:"copper",gloss:.9,room:"basement"}},
+  {img:"look-tuxedo-flake",t:"Tuxedo flake",s:"Black and white on soft grey",p:{type:"flake",blend:"tuxedo",size:1,gloss:.7,room:"garage"}},
+  {img:"look-slate-flake",t:"Slate gloss",s:"Dark slate flake, mirror finish",p:{type:"flake",blend:"slate",size:0,gloss:.95,room:"garage"}},
+  {img:"look-arctic-gloss",t:"Arctic gloss",s:"Light floor with bold chips",p:{type:"flake",blend:"arctic",size:2,gloss:1,room:"garage"}}
+];
+$('#looks').innerHTML=LOOKS.map((l,i)=>`<button class="look rv d${i%4}" data-look="${i}" aria-label="Load the ${l.t} look into the designer"><img src="img/${l.img}.jpg" alt="${l.t}: ${l.s}" loading="lazy" draggable="false"><span class="look-cap"><span><strong>${l.t}</strong><small>${l.s}</small></span><span class="dot-circle">${arrow}</span></span></button>`).join('');
+$$('#looks .rv').forEach(el=>io.observe(el));
+$('#looks').onclick=e=>{const b=e.target.closest('.look');if(!b)return;const l=LOOKS[+b.dataset.look];
+  Object.assign(S,{type:'flake',line:'none',size:1},l.p); if(S.type==='flake'){S.base=BLENDS[S.blend].base;} S.before=false;
+  sync(); $('#designer .fd').scrollIntoView({behavior:'smooth',block:'center'});};
+
+/* start: render when the section gets near the viewport */
+sync();
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){draw();o.disconnect();}},{rootMargin:'400px'}).observe(cv);
+})();
+
+/* decorative flake texture behind the closing call-to-action */
+(()=>{
+  const c=$('#ctaTex'); if(!c) return; const g=c.getContext('2d'); const w=c.width=1600,h=c.height=520;
+  g.fillStyle='#262c2f'; g.fillRect(0,0,w,h); let s=3; const r=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};
+  const cols=['#101214','#454d52','#7d858a','#c9cdcf','#d12b1f'];const wt=[.3,.3,.2,.14,.06];
+  for(let i=0;i<14000;i++){let q=r(),k=0;while(k<4&&(q-=wt[k])>0)k++;const x=r()*w,y=r()*h,d=3+r()*7,a=r()*6.28;g.fillStyle=cols[k];g.beginPath();for(let j=0;j<5;j++){const aa=a+j*1.256,rr=d*(.6+r()*.5);g.lineTo(x+Math.cos(aa)*rr,y+Math.sin(aa)*rr);}g.closePath();g.fill();}
+})();
 
 /* quote form */
 const drop=$('#drop'), fileInput=$('#f-photos'), fileList=$('#fileList');
