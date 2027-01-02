@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Red Leaf Epoxy | Epoxy Flooring in Brampton, Mississauga &amp; Toronto</title>
-<meta name="claude:search" content="Marketing website for Red Leaf Epoxy, an epoxy flooring company in Brampton, Ontario. Try the interactive floor designer (flake, solid and metallic finishes shown in a garage, workshop or basement), then scroll through a full-bleed floor photo hero, a gallery of finished floors with a project video, services with starting prices, a process carousel, service areas and a free quote form. Cream and graphite styling with serif headings, red accents and animated reveals.">
+<title>Red Leaf Epoxy | Epoxy Flooring in Toronto, Mississauga &amp; Brampton</title>
+<meta name="claude:search" content="Marketing website for Red Leaf Epoxy, an epoxy flooring company serving Toronto and the GTA. Try the interactive floor designer (flake, solid and metallic finishes shown in a garage, workshop or basement), then scroll through a full-bleed floor photo hero, a gallery of finished floors with a project video, services with starting prices, a process carousel with photos, a blog with advice and FAQs, service areas and a free quote form. Cream and graphite styling with serif headings, red accents and animated reveals.">
 <meta name="description" content="Industrial-grade protection. Showroom-quality results. Red Leaf Epoxy installs durable epoxy flooring, concrete grinding and repair, decorative flake and metallic coatings in Mississauga, Brampton, Toronto and the GTA.">
 <meta name="theme-color" content="#1F2427">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
@@ -24,7 +24,6 @@
   "url": "https://www.redleafepoxy.net",
   "telephone": "+1-647-617-2249",
   "email": "redleafepoxy1@gmail.com",
-  "address": {"@type": "PostalAddress", "streetAddress": "Rotunda Street", "addressLocality": "Brampton", "addressRegion": "ON", "addressCountry": "CA"},
   "areaServed": ["Mississauga", "Brampton", "Toronto", "Greater Toronto Area"],
   "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "19:00"}],
   "makesOffer": [
@@ -471,6 +470,49 @@ footer{background:var(--forest-deep);color:rgba(242,241,237,.9);--house:var(--cr
 .nav{gap:22px}.nav a{white-space:nowrap}
 .nav a.nav-hl{color:inherit;border:1px solid currentColor;border-radius:999px;padding:6px 14px}
 .nav a.nav-hl::after{display:none}
+
+.rev-media{position:relative;overflow:hidden;min-height:420px;background:var(--forest-2)}
+.rm{position:absolute;inset:0;opacity:0;transition:opacity .9s var(--ease)}
+.rm.on{opacity:1}
+.rm img{width:100%;height:100%;object-fit:cover}
+.rm .ph{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px;color:var(--cream);background:linear-gradient(160deg,#2c3438,#1d2326)}
+.rm .ph.show{display:flex}
+.rm .ph svg{width:54px;opacity:.5}
+.rm .ph b{font:300 26px/1.2 var(--serif)}
+.rm .ph small{font-size:14px;opacity:.7;max-width:280px}
+.rm .tag{position:absolute;left:18px;bottom:18px;background:rgba(242,241,237,.94);color:var(--ink);font-size:13px;padding:6px 14px;border-radius:999px;z-index:2}
+@media (max-width:900px){.rev-media{min-height:0;aspect-ratio:4/3}}
+.tn-item .pic .count{position:absolute;right:14px;top:14px;background:rgba(242,241,237,.95);color:var(--ink);font-size:13px;padding:5px 12px;border-radius:999px}
+.tn-item .pic{position:relative}
+@media(min-width:901px){#tnGrid .tn-item:last-child:nth-child(3n+2){grid-column:span 2}#tnGrid .tn-item:last-child:nth-child(3n+2) .pic{aspect-ratio:16/9}}
+
+/* ---------- blog + faq ---------- */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.post{display:flex;flex-direction:column;text-align:left;background:var(--raised);padding:clamp(26px,2.4vw,40px);min-height:360px;transition:transform .5s var(--ease),background .4s}
+.post:hover{transform:translateY(-4px);background:#e9e7e0}
+.post .k{font-size:13px;color:var(--leaf);letter-spacing:.04em}
+.post h3{font-size:clamp(26px,1.9vw,34px);line-height:1.15;margin:18px 0 14px}
+.post p{font-size:15.5px;color:var(--ink-2,#4a4f52)}
+.post .more{margin-top:auto;padding-top:26px;display:flex;align-items:center;justify-content:space-between;font-size:14.5px}
+.pm{position:fixed;inset:0;z-index:110;background:rgba(15,18,20,.7);display:flex;align-items:flex-start;justify-content:center;padding:clamp(20px,5vh,60px) 16px;overflow:auto;opacity:0;visibility:hidden;transition:opacity .35s}
+.pm.open{opacity:1;visibility:visible}
+.pm .sheet{background:var(--cream);max-width:760px;width:100%;padding:clamp(28px,4vw,60px);position:relative}
+.pm .x{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:1px dotted var(--ink);display:grid;place-items:center;font-size:20px}
+.pm h3{font-size:clamp(30px,3vw,44px);line-height:1.1;margin:10px 0 24px}
+.pm p{margin-bottom:16px;font-size:17px;line-height:1.7}
+.pm h4{font:400 22px var(--serif);margin:26px 0 8px}
+.faq{max-width:900px;margin:clamp(60px,6vw,100px) auto 0}
+.faq h3{font-size:clamp(28px,2.4vw,40px);margin-bottom:24px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-size:19px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);position:relative}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:8px;top:14px;width:12px;height:1.5px;background:currentColor;transition:transform .3s}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq .a{padding:0 50px 24px 0;color:#4a4f52;max-width:680px}
+@media (max-width:900px){.posts{grid-template-columns:1fr}.post{min-height:0}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}.ln>span{transform:none}
@@ -499,6 +541,7 @@ footer{background:var(--forest-deep);color:rgba(242,241,237,.9);--house:var(--cr
     <a href="#services">Services</a>
     <a href="#work">Our Work</a>
     <a href="#designer" class="nav-hl">Floor Designer</a>
+    <a href="#blog">Blog</a>
     <a href="#process">Process</a>
     <a href="#about">About</a>
     <a href="#areas">Service Areas</a>
@@ -516,7 +559,7 @@ footer{background:var(--forest-deep);color:rgba(242,241,237,.9);--house:var(--cr
 
 <div class="mobile-nav" id="mobileNav">
   <button class="close" id="menuClose">Close</button>
-  <a href="#services">Services</a><a href="#designer">Design Your Floor</a><a href="#work">Our Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#areas">Service Areas</a><a href="#quoteForm">Free Quote</a>
+  <a href="#services">Services</a><a href="#designer">Design Your Floor</a><a href="#work">Our Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#blog">Blog</a><a href="#areas">Service Areas</a><a href="#quoteForm">Free Quote</a>
   <p style="margin-top:auto;font-size:15px;opacity:.8">647-617-2249 · redleafepoxy1@gmail.com</p>
 </div>
 
@@ -533,7 +576,7 @@ footer{background:var(--forest-deep);color:rgba(242,241,237,.9);--house:var(--cr
   <div class="dots" id="heroDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="hero-inner">
     <div>
-      <span class="rating-chip">Epoxy flooring · Brampton, ON</span>
+      <span class="rating-chip">Epoxy flooring · Toronto, ON</span>
       <h1 id="heroTitle"><span class="ln"><span>Industrial-grade <em>protection.</em></span></span><span class="ln"><span>Showroom-quality results.</span></span></h1>
       <p class="hero-sub rv d3">Long-lasting epoxy flooring that enhances appearance, improves safety and simplifies maintenance. Serving Mississauga, Brampton, Toronto and the GTA.</p>
       <div class="hero-ctas rv d4">
@@ -560,7 +603,7 @@ footer{background:var(--forest-deep);color:rgba(242,241,237,.9);--house:var(--cr
 <section class="section wrap" id="intro" style="padding-top:0">
   <div class="intro">
     <div class="intro-text">
-      <span class="script rv">Epoxy flooring in Brampton</span>
+      <span class="script rv">Epoxy flooring in Toronto</span>
       <p class="statement rv d1">Durable, high-performance epoxy flooring for residential, commercial and industrial environments. From detailed surface preparation to precise installation, we build floors that look exceptional and perform under pressure.</p>
       <a class="btn btn-line rv d2" href="#services">See our services <span class="dot-circle"><svg><use href="#i-arrow"/></svg></span></a>
     </div>
@@ -581,7 +624,7 @@ footer{background:var(--forest-deep);color:rgba(242,241,237,.9);--house:var(--cr
     <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 11 12 4l9 7v9H3Z"/><path d="M9.5 20v-5h5v5"/></svg><span>Homes, garages &amp; basements</span></div>
     <div class="rv d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 20h18M5 20V9l5-3v14M10 20V4h9v16"/><path d="M13 8h3M13 11.5h3M13 15h3"/></svg><span>Commercial &amp; industrial floors</span></div>
     <div class="rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><span>Open Mon-Fri, 8:00 - 19:00</span></div>
-    <div class="rv d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg><span>Resists wear, stains &amp; chemicals</span></div>
+    <div class="rv d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg><span>Quality workmanship, your satisfaction first</span></div>
     <div class="rv d4"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><use href="#i-pin"/></svg><span>Mississauga, Brampton, Toronto &amp; the GTA</span></div>
     <div class="rv d5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="8.5"/><path d="m8.6 12.2 2.4 2.4 4.4-4.6"/></svg><span>Free quotes, clear pricing</span></div>
   </div>
@@ -666,7 +709,7 @@ footer{background:var(--forest-deep);color:rgba(242,241,237,.9);--house:var(--cr
         <a class="btn btn-line-light btn-sm" href="#quoteForm">Get a free quote <span class="dot-circle" style="width:26px;height:26px"><svg><use href="#i-arrow"/></svg></span></a>
       </div>
     </div>
-    <div class="slot has-img rv d2"><img src="img/grey-corridor-a.jpg" alt="Seamless grey epoxy corridor that is simple to keep clean" loading="lazy"></div>
+    <div class="rev-media rv d2" id="revMedia"></div>
   </div>
 </section>
 
@@ -693,13 +736,27 @@ footer{background:var(--forest-deep);color:rgba(242,241,237,.9);--house:var(--cr
   </div>
 </section>
 
+<!-- ===== BLOG ===== -->
+<section class="section wrap" id="blog">
+  <div class="sec-head">
+    <span class="script rv">Blog &amp; FAQ</span>
+    <h2 class="h2 rv d1">Advice on <em>epoxy floors</em></h2>
+  </div>
+  <div class="posts" id="posts"></div>
+  <div class="faq rv">
+    <h3>Frequently asked questions</h3>
+    <div id="faqList"></div>
+  </div>
+</section>
+<div class="pm" id="pm" role="dialog" aria-modal="true" aria-label="Blog post"><div class="sheet"><button class="x" id="pmX" aria-label="Close">&times;</button><div id="pmBody"></div></div></div>
+
 <!-- ===== AREAS ===== -->
 <section class="section wrap" id="areas" style="padding-top:0">
   <div class="areas">
     <div class="areas-head">
       <span class="script rv">Where we work</span>
       <h2 class="h2-md rv d1">Proudly serving the <em>GTA</em></h2>
-      <p class="rv d2">Based on Rotunda Street in Brampton, our team covers Mississauga, Brampton, Toronto and the wider Greater Toronto Area. Not sure if we reach you? Give us a call.</p>
+      <p class="rv d2">Our team covers Mississauga, Brampton, Toronto and the wider Greater Toronto Area. Not sure if we reach you? Give us a call.</p>
       <a class="btn btn-solid rv d3" style="margin-top:34px" href="tel:+16476172249"><svg style="width:17px;height:17px"><use href="#i-phone"/></svg> Call 647-617-2249</a>
     </div>
     <ul class="area-list" id="areaList"></ul>
@@ -717,7 +774,6 @@ footer{background:var(--forest-deep);color:rgba(242,241,237,.9);--house:var(--cr
         <a href="tel:+16476172249"><span><small>Call</small><strong>647-617-2249</strong></span><span class="dot-circle"><svg><use href="#i-arrow"/></svg></span></a>
         <a href="mailto:redleafepoxy1@gmail.com"><span><small>Email</small><strong>redleafepoxy1@gmail.com</strong></span><span class="dot-circle"><svg><use href="#i-arrow"/></svg></span></a>
         <div class="cl"><span><small>Hours</small><strong>Mon-Fri, 8:00 - 19:00</strong></span></div>
-        <div class="cl"><span><small>Location</small><strong>Rotunda Street, Brampton, ON</strong></span></div>
       </div>
     </div>
     <form id="quoteForm" class="rv d2" action="https://formsubmit.co/redleafepoxy1@gmail.com" method="POST" enctype="multipart/form-data" novalidate data-netlify="false" netlify="false">
@@ -778,7 +834,7 @@ footer{background:var(--forest-deep);color:rgba(242,241,237,.9);--house:var(--cr
   <div class="wrap f-top">
     <div class="f-brand">
       <a href="#top" class="brand"><svg><use href="#rl-mark"/></svg><span class="brand-text"><span class="brand-name">RED LEAF</span><span class="brand-sub">EPOXY FLOORING</span></span></a>
-      <p>Durable epoxy flooring for residential, commercial and industrial spaces. Based in Brampton, Ontario, serving the GTA.</p>
+      <p>Durable epoxy flooring for residential, commercial and industrial spaces. Serving Toronto and the GTA.</p>
     </div>
     <div><h5>Services</h5><ul>
       <li><a href="#services">Epoxy Floor Installation</a></li><li><a href="#services">Concrete Grinding &amp; Repair</a></li><li><a href="#services">Decorative Flake &amp; Metallic</a></li><li><a href="#designer">Floor designer</a></li></ul></div>
@@ -788,7 +844,6 @@ footer{background:var(--forest-deep);color:rgba(242,241,237,.9);--house:var(--cr
       <li><a href="tel:+16476172249">647-617-2249</a></li>
       <li><a href="mailto:redleafepoxy1@gmail.com">redleafepoxy1@gmail.com</a></li>
       <li>Mon-Fri, 8:00 - 19:00</li>
-      <li>Rotunda Street, Brampton, ON</li>
       <li><a href="#quoteForm">Request a free quote</a></li></ul></div>
   </div>
   <div class="wrap"><div class="f-bottom"><span>© 2026 Red Leaf Epoxy. All rights reserved.</span><span><a href="https://www.redleafepoxy.net/terms">Terms</a> · <a href="https://www.redleafepoxy.net/privacy">Privacy</a> · <a href="https://www.redleafepoxy.net/accessibility">Accessibility</a></span></div></div>
@@ -824,30 +879,27 @@ const SERVICES = [
 
 /* gallery — one photo per project; 'video' items play in the grid */
 const WORK = [
-  {cat:"flake", img:"img/flake-porch.jpg", title:"Flake epoxy entry porch", text:"A grey flake epoxy surface carried along a brick-front porch, with a smooth coved edge at the wall.", tags:["Decorative Flake","Residential"]},
+  {cat:"flake", imgs:[["img/garage-flake-close.jpg","Flake garage floor, close up"],["img/flake-porch.jpg","Flake entry porch"],["img/flake-porch-blur.jpg","Flake porch, low angle"],["img/flake-edge.jpg","Flake wrapped around a step edge"],["img/flake-macro-2.jpg","Flake texture, macro"]], title:"Flake system", text:"Decorative flake floors in garages, porches and steps. Tap to see all five photos.", tags:["Decorative Flake","Residential"]},
   {cat:"line", img:"img/line-marking-zone.jpg", title:"Marked-out seating zone", text:"A yellow boxed zone and walkway lines laid out around the production line.", tags:["Line Marking","Industrial"]},
   {cat:"video", video:"img/project-video.mp4", poster:"img/project-video-poster.jpg", title:"Dark gloss finish on film", text:"A short walkthrough of a finished floor with a deep, glossy dark surface.", tags:["Project Video"]},
-  {cat:"flake", img:"img/garage-flake-close.jpg", title:"Flake garage floor, close up", text:"Mixed grey, black and white flake finished to a seamless surface right up to the wall.", tags:["Decorative Flake","Residential"]},
   {cat:"line", img:"img/line-marking-cone.jpg", title:"Boxed work area with floor lines", text:"Yellow floor lines marking out a work area, with a cone and caution tape while it's in use.", tags:["Line Marking","Industrial"]},
-  {cat:"video", video:"img/project-video-2.mp4", poster:"img/project-video-2-poster.jpg", title:"Walkthrough: grey epoxy warehouse", text:"A short walkthrough of a finished grey epoxy floor with white line markings.", tags:["Project Video","Industrial"]},
-  {cat:"flake", img:"img/flake-macro-2.jpg", title:"Flake texture, macro", text:"A close look at the black, grey and white flake blend and how it catches the light.", tags:["Decorative Flake"]},
-  {cat:"flake", img:"img/flake-edge.jpg", title:"Flake epoxy, step edge", text:"Flake epoxy wrapped cleanly around the edge of a step.", tags:["Decorative Flake","Residential"]},
-  {cat:"flake", img:"img/flake-porch-blur.jpg", title:"Flake porch, low angle", text:"A low view across a freshly finished flake porch floor.", tags:["Decorative Flake","Residential"]}
+  {cat:"video", video:"img/project-video-2.mp4", poster:"img/project-video-2-poster.jpg", title:"Walkthrough: grey epoxy warehouse", text:"A short walkthrough of a finished grey epoxy floor with white line markings.", tags:["Project Video","Industrial"]}
 ];
 
 
+
 const PROCESS = [
-  {name:"Step 1", meta:"Prep", color:"#D12B1F",
+  {name:"Step 1", meta:"Prep", color:"#D12B1F", img:"img/process-prep.jpg", label:"Grinding and patch repair",
    text:"Detailed surface preparation. We handle concrete grinding and repair so the coating bonds properly and lasts."},
-  {name:"Step 2", meta:"Install", color:"#2C3438",
+  {name:"Step 2", meta:"Install", color:"#2C3438", img:"img/process-install.jpg", label:"Epoxy going down",
    text:"Precise installation of long-lasting epoxy systems, designed to resist wear, stains and chemicals."},
-  {name:"Step 3", meta:"Finish", color:"#6B7378",
+  {name:"Step 3", meta:"Finish", color:"#6B7378", img:"img/grey-corridor-a.jpg", label:"The finished floor",
    text:"A clean, professional shop floor, or a decorative flake or metallic finish that elevates your space."}
 ];
 
 const AREAS = [
   ["Mississauga","Residential, commercial &amp; industrial · Free quotes"],
-  ["Brampton","Our home base on Rotunda Street"],
+  ["Brampton","Residential, commercial &amp; industrial · Free quotes"],
   ["Toronto","Residential, commercial &amp; industrial · Free quotes"],
   ["The GTA","The wider Greater Toronto Area"]
 ];
@@ -870,13 +922,15 @@ $('#svcGrid').innerHTML = SERVICES.map((s,i)=>`
     <div class="svc-body"><p>${s.text}</p><ul class="svc-list">${s.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>
   </article>`).join('');
 
-const CATS = [["all","All work"],["flake","Flake floors"],["line","Line marking"],["video","Project videos"]];
+const CATS = [["all","All work"],["flake","Flake system"],["line","Line marking"],["video","Project videos"]];
 $('#filters').innerHTML = CATS.map(([k,l],i)=>`<button data-cat="${k}" class="${i?'':'on'}">${l}</button>`).join('');
 $('#tnGrid').innerHTML = WORK.map((w,i)=>`
   <article class="tn-item ${w.feature?'feature':''} rv d${i%3}" data-cat="${w.cat}">
     ${w.video
       ? `<div class="pic vid"><video src="${w.video}" poster="${w.poster}" muted loop playsinline preload="metadata" aria-label="${w.title}"></video><button class="vbtn" aria-label="Pause video">&#10074;&#10074;</button></div>`
-      : `<button class="pic zoom" data-full="${w.img}" data-cap="${w.title}" aria-label="View photo: ${w.title}"><img src="${w.img}" alt="${w.title}" loading="lazy" draggable="false"></button>`}
+      : w.imgs
+      ? `<button class="pic zoom" data-imgs='${JSON.stringify(w.imgs)}' aria-label="View ${w.imgs.length} photos: ${w.title}"><img src="${w.imgs[0][0]}" alt="${w.title}" loading="lazy" draggable="false"><span class="count">${w.imgs.length} photos</span></button>`
+      : `<button class="pic zoom" data-imgs='${JSON.stringify([[w.img,w.title]])}' aria-label="View photo: ${w.title}"><img src="${w.img}" alt="${w.title}" loading="lazy" draggable="false"></button>`}
     <div class="tn-cap"><div class="cat">${w.tags.map(t=>`<span>${t}</span>`).join('')}</div><h3>${w.title}</h3><p>${w.text}</p></div>
   </article>`).join('');
 
@@ -886,6 +940,7 @@ $('#revSlides').innerHTML = PROCESS.map((r,i)=>`
     <figcaption class="rev-meta"><span class="avatar" style="background:${r.color}">${i+1}</span><span>${r.meta}<small>${r.name} of 3</small></span></figcaption>
   </figure>`).join('');
 
+$('#revMedia').innerHTML = PROCESS.map((r,i)=>`<div class="rm ${i?'':'on'}"><img src="${r.img}" alt="${r.label}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')"><div class="ph"><svg viewBox="0 0 100 100"><use href="#leaf-glyph"/></svg><b>${r.meta}</b><small>${r.label}: photo coming soon</small></div><span class="tag">${r.meta} · ${r.label}</span></div>`).join('');
 $('#areaList').innerHTML = AREAS.map(([n,w],i)=>`
   <li class="rv d${i%3}"><a href="#quoteForm" data-area="${n}"><span class="num">0${i+1}</span><span class="name">${n}<span class="what">${w}</span></span><span class="dot-circle">${arrow}</span></a></li>`).join('');
 
@@ -934,18 +989,46 @@ $$('#filters button').forEach(b=>b.onclick=()=>{
 
 /* lightbox */
 const lb=$('#lb'); let lbItems=[], li=0;
-function lbShow(i){ li=(i+lbItems.length)%lbItems.length; const g=lbItems[li]; $('#lbImg').src=g.dataset.full; $('#lbImg').alt=g.dataset.cap; $('#lbCap').textContent=g.dataset.cap; }
+function lbShow(i){ li=(i+lbItems.length)%lbItems.length; const g=lbItems[li]; $('#lbImg').src=g[0]; $('#lbImg').alt=g[1]; $('#lbCap').textContent=g[1]+(lbItems.length>1?'  ('+(li+1)+' / '+lbItems.length+')':''); }
 document.addEventListener('click',e=>{
   const g=e.target.closest('.pic.zoom'); if(!g) return;
-  lbItems=$$('.tn-item:not(.hide) .pic.zoom'); lbShow(lbItems.indexOf(g)); lb.classList.add('open');
+  const mine=JSON.parse(g.dataset.imgs); lbItems=mine; lbShow(0); lb.classList.add('open');
 });
 $('#lbX').onclick=()=>lb.classList.remove('open'); $('#lbP').onclick=()=>lbShow(li-1); $('#lbN').onclick=()=>lbShow(li+1);
 lb.addEventListener('click',e=>{ if(e.target===lb) lb.classList.remove('open'); });
 addEventListener('keydown',e=>{ if(!lb.classList.contains('open')) return; if(e.key==='Escape') lb.classList.remove('open'); if(e.key==='ArrowLeft') lbShow(li-1); if(e.key==='ArrowRight') lbShow(li+1); });
 
+
+/* =================== BLOG + FAQ =================== */
+const POSTS=[
+ {k:"Preparation",t:"Why surface preparation decides how long an epoxy floor lasts",s:"The coating is only as good as the concrete it bonds to.",
+  b:`<p>Most epoxy floor problems start underneath the coating. Oil, dust, old sealers and weak surface concrete stop the epoxy from gripping, and that is when peeling and lifting begin.</p><h4>Grinding</h4><p>Diamond grinding removes the weak top layer and opens the surface so the coating can bond. It also levels small high spots and takes off old coatings.</p><h4>Repair</h4><p>Cracks, chips and holes are filled and patched before anything goes down, so they do not telegraph through the finished floor.</p><h4>Why it matters to you</h4><p>A floor that is prepared properly looks better on day one and keeps looking good under traffic, tyres and spills. It is the step you cannot see, and the one that matters most.</p>`},
+ {k:"Choosing a finish",t:"Flake, metallic or solid epoxy: which suits your space?",s:"Three finishes, three very different looks and price points.",
+  b:`<p>All three are epoxy systems. The difference is the look, the texture and the price.</p><h4>Solid colour</h4><p>The simplest option: a clean, even colour that is easy to keep tidy. Popular for shops, warehouses and plain garages. Our solid epoxy starts from $3.50 per square foot.</p><h4>Decorative flake</h4><p>Coloured chips broadcast into the coating add texture and hide dirt and small marks. Garage and entry floors often use it. Flake starts from $6 per square foot.</p><h4>Metallic</h4><p>Metallic pigments swirl through the epoxy for a deep, one-of-a-kind look, good for showrooms, basements and feature spaces. Metallic runs $10 to $12 per square foot.</p><p>Not sure? Try the floor designer above and send us your favourite.</p>`},
+ {k:"Care",t:"How to keep your epoxy floor looking new",s:"Simple habits that protect the finish for years.",
+  b:`<p>Epoxy is built to be low maintenance, and a few habits keep it that way.</p><h4>Everyday</h4><p>Sweep or dust-mop to lift grit, which is what scratches a floor over time. Wipe spills when they happen.</p><h4>Washing</h4><p>Use a soft mop with warm water and a mild, non-abrasive cleaner. Avoid harsh scrubbing pads and strong solvents.</p><h4>Protecting</h4><p>Use felt pads under heavy furniture, and mats at entrances to catch grit. Lift heavy items instead of dragging them.</p>`}
+];
+const FAQS=[
+ ["How long does an install take?","It depends on the size of the space, the condition of the concrete and the system you choose. We confirm timing in your quote."],
+ ["Can you put epoxy over my existing concrete?","Yes, once the concrete has been ground and repaired so the coating can bond. Most of our work is over existing slabs."],
+ ["When can I walk and drive on the new floor?","The coating needs time to cure. We tell you when it is safe for foot traffic and vehicles when we finish the job."],
+ ["Is epoxy slippery?","A high-gloss floor can be slippery when wet. Flake finishes add texture, and you can ask us about anti-slip options for wet areas."],
+ ["What does it cost?","Solid epoxy starts from $3.50 per sq ft, decorative flake from $6, and metallic is $10 to $12 per sq ft. Send us the details for a clear quote."],
+ ["Where do you work?","Toronto, Mississauga, Brampton and the wider Greater Toronto Area."]
+];
+$('#posts').innerHTML=POSTS.map((p,i)=>`<button class="post rv d${i}" data-i="${i}"><span class="k">${p.k}</span><h3>${p.t}</h3><p>${p.s}</p><span class="more">Read article <span class="dot-circle">${arrow}</span></span></button>`).join('');
+$('#faqList').innerHTML=FAQS.map(f=>`<details><summary>${f[0]}<i></i></summary><div class="a">${f[1]}</div></details>`).join('');
+$$('#posts .rv').forEach(el=>io.observe(el));
+$$('#faqList details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('#faqList details').forEach(o=>{if(o!==d)o.open=false;});}));
+const pm=$('#pm');
+$('#posts').onclick=e=>{const b=e.target.closest('.post');if(!b)return;const p=POSTS[+b.dataset.i];$('#pmBody').innerHTML=`<span class="k" style="color:var(--leaf);font-size:13px">${p.k}</span><h3>${p.t}</h3>${p.b}<a class="btn btn-solid" href="#quoteForm" id="pmQ">Get a free quote</a>`;pm.classList.add('open');document.body.style.overflow='hidden';$('#pmQ').onclick=()=>closePm();};
+const closePm=()=>{pm.classList.remove('open');document.body.style.overflow='';};
+$('#pmX').onclick=closePm;pm.addEventListener('click',e=>{if(e.target===pm)closePm();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&pm.classList.contains('open'))closePm();});
+
 /* process carousel */
 let ri=0; const slides=$$('.rev-slide');
-const showRev = i => { ri=(i+slides.length)%slides.length; slides.forEach((s,k)=>s.classList.toggle('on',k===ri)); $('#revCount').textContent=String(ri+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0'); };
+const showRev = i => { ri=(i+slides.length)%slides.length; slides.forEach((s,k)=>s.classList.toggle('on',k===ri)); $$('.rm').forEach((m,k)=>m.classList.toggle('on',k===ri)); $('#revCount').textContent=String(ri+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0'); };
 $('#revPrev').onclick=()=>{showRev(ri-1);clearInterval(revTimer)}; $('#revNext').onclick=()=>{showRev(ri+1);clearInterval(revTimer)};
 const revTimer = reduce ? null : setInterval(()=>showRev(ri+1), 7000);
 
